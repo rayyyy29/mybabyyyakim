@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3f8">
+<meta name="description" content="A little letter and a lavender bouquet for Akim, with all of Rayray's love. Happy 30th monthsary.">
+<title>Thirty months of us · For Akim</title>
+<style>
+  :root{color-scheme:light;--ink:#4c3b55;--muted:#817187;--lavender:#a181b4;--paper:#fffdf8;--ease:cubic-bezier(.22,.8,.22,1)}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f3f8;color:var(--ink);font-family:Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent}
+  button{font:inherit}
+  button:focus-visible{outline:2px solid #76508c;outline-offset:7px}
+  .keepsake{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;padding:36px 24px 24px;background:radial-gradient(ellipse at 18% 48%,#e9deee80,transparent 42%),radial-gradient(ellipse at 83% 55%,#f0e7dc75,transparent 45%)}
+  .keepsake:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23816e8b' filter='url(%23n)' opacity='.32' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+  .corner{position:absolute;width:235px;height:330px;color:#9c84a2;opacity:.23;z-index:-1;pointer-events:none}
+  .corner.left{left:-50px;top:170px;transform:rotate(-14deg)}
+  .corner.right{right:-65px;bottom:14px;transform:rotate(163deg)}
+  h1{font-weight:400;font-size:clamp(38px,5vw,62px);line-height:1.1;letter-spacing:-2px;margin:0}
+  h1 em{font-weight:400;color:#9977ac}
+  .scene{position:relative;max-width:1020px;height:470px;margin:0 auto;transition:height 1.4s var(--ease)}
+  .envelope-system{position:absolute;left:50%;top:112px;width:396px;height:257px;transform:translateX(-50%) rotate(-5deg);perspective:1500px;transition:left 1.4s var(--ease),top 1.4s var(--ease),transform 1.4s var(--ease);z-index:3}
+  .envelope-back{position:absolute;inset:0;border-radius:5px;background:linear-gradient(135deg,#cab6d4,#e6daeb);box-shadow:0 22px 45px -15px #61496e30,0 3px 8px #61496e17;z-index:1}
+  .envelope-lining{position:absolute;inset:4px;background:repeating-linear-gradient(45deg,#eee4f1,#eee4f1 4px,#e9deed 4px,#e9deed 5px);clip-path:polygon(0 0,100% 0,50% 61%);z-index:2}
+  .pocket{position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible;pointer-events:none}
+  .flap{position:absolute;top:0;left:0;width:100%;height:61%;transform-origin:center top;transform-style:preserve-3d;z-index:5;transition:transform .85s cubic-bezier(.4,0,.2,1)}
+  .flap svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible;backface-visibility:hidden;filter:drop-shadow(0 2px 1px #63516d12)}
+  .flap .flap-inner{transform:rotateY(180deg);filter:none}
+  .seal{position:absolute;left:50%;top:47%;width:65px;height:65px;transform:translate(-50%,-50%);z-index:6;display:grid;place-items:center;transition:opacity .3s,transform .4s}
+  .seal:before{content:"";position:absolute;inset:0;border-radius:47% 53% 48% 52% / 52% 48% 54% 46%;background:radial-gradient(circle at 28% 20%,#d6badb 0,#af89ba 62%,#906c9e 100%);box-shadow:0 3px 5px #5f416c30,inset 1px 2px 2px #e9d8ee,inset -2px -2px 3px #855d9477}
+  .seal:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #d6b8de;box-shadow:inset 0 0 0 2px #9a72a74d}
+  .seal svg{width:26px;height:26px;z-index:1;fill:#ebd9ee;filter:drop-shadow(0 1px 1px #775b85)}
+  .address{position:absolute;inset:72% 0 auto;z-index:5;text-align:center;pointer-events:none;transition:opacity .3s}
+  .address p{margin:0;color:#796584;font-size:21px;font-style:italic}
+  .address span{display:block;margin-top:10px;font:8px 'Segoe UI',Arial,sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:#8a7595}
+  .envelope-trigger{position:absolute;inset:0;z-index:8;cursor:pointer;background:transparent;border:0;border-radius:5px;transition:background .3s;touch-action:manipulation}
+  .envelope-trigger:hover{background:#ffffff0a}
+  .envelope-system:has(.envelope-trigger:hover){transform:translateX(-50%) rotate(-3deg) translateY(-5px)}
+  .tap-note{position:absolute;top:404px;left:0;width:100%;text-align:center;transition:opacity .35s,transform .5s;color:#8d7896}
+  .tap-note .arrow{position:absolute;width:46px;height:44px;left:calc(50% + 105px);top:-42px;transform:rotate(-10deg)}
+  .tap-note p{margin:0;font:10px/1.6 'Segoe UI',Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase}
+  .tap-note span{display:block;font-size:13px;font-style:italic;color:#ad99b5;margin-top:9px}
+  .letter{position:absolute;left:3%;bottom:20px;width:94%;margin:0;padding:30px 29px 26px;background:var(--paper);color:#5e4b63;z-index:3;box-shadow:0 5px 22px #6a4b7320,0 1px 2px #6a4b7315;border:1px solid #e6dce3;opacity:0;transform:scale(.86);transform-origin:center bottom;clip-path:inset(65% -20% 0);visibility:hidden}
+  .letter:before{content:"";position:absolute;inset:8px;border:1px solid #d6c4da80;pointer-events:none}
+  .letter h2{margin:0 0 17px;font-size:25px;line-height:1.25;font-weight:400;letter-spacing:-.6px;color:#8c669e}
+  .letter h2 span{display:block;font-style:italic;font-size:26px;margin-top:4px}
+  .letter .message{font-size:17px;line-height:1.65;letter-spacing:.02px}
+  .message p{margin:0 0 12px}
+  .message p:last-child{margin-bottom:0}
+  .letter-signature{text-align:right;margin:18px 0 0;color:#9874a5;font-size:16px;font-style:italic;line-height:1.6}
+  .letter-signature span{font-size:22px;margin-left:5px}
+  .bouquet{position:absolute;top:30px;left:0;width:47%;margin:0;opacity:0;transform:translate(85px,100px) rotate(-12deg) scale(.72);transform-origin:50% 76%;transition:opacity 1.2s ease .85s,transform 1.8s var(--ease) .7s;z-index:2;pointer-events:none}
+  .bouquet-art{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 19px 18px #68507418);transform-origin:50% 80%}
+  .is-open .scene{height:var(--open-scene-height,640px)}
+  .is-open .envelope-system,.is-open .envelope-system:has(.envelope-trigger:hover){left:74%;top:var(--open-env-top,337px);transform:translateX(-50%) rotate(0deg)}
+  .is-open .flap{transform:rotateX(180deg);z-index:2}
+  .is-open .seal{opacity:0;transform:translate(-50%,-50%) scale(.75)}
+  .is-open .address{opacity:0}
+  .is-open .envelope-trigger{visibility:hidden;pointer-events:none}
+  .is-open .letter{visibility:visible;animation:letter-out 1.65s var(--ease) .5s both}
+  .is-open .tap-note{opacity:0;transform:translateY(10px);pointer-events:none}
+  .is-open .bouquet{opacity:1;transform:translate(0,0) rotate(-3deg) scale(1)}
+  .is-open .bouquet-art{animation:bouquet-sway 6s ease-in-out 2.5s 2}
+  .is-open .flower{transform-box:fill-box;transform-origin:50% 90%;animation:flower-sway 4s ease-in-out 2s 3}
+  .is-open .flower:nth-of-type(2n){animation-delay:2.6s;animation-direction:reverse}
+  .is-open .ribbon-tip{transform-box:fill-box;transform-origin:50% 5%;animation:ribbon-sway 3.4s ease-in-out 2s 4}
+  @keyframes letter-out{0%{opacity:0;transform:translateY(0) scale(.86);clip-path:inset(65% -20% 0);z-index:3}12%{opacity:1}54%{transform:translateY(-262px) scale(.98);clip-path:inset(-20%);z-index:3}55%{z-index:6}100%{opacity:1;transform:translateY(-85px) scale(1);clip-path:inset(-20%);z-index:6}}
+  @keyframes bouquet-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.8deg)}}
+  @keyframes flower-sway{0%,100%{rotate:0deg}50%{rotate:1.7deg}}
+  @keyframes ribbon-sway{0%,100%{rotate:0deg}50%{rotate:-3deg}}
+  .floating-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:11}
+  .petal{position:absolute;left:var(--x);top:43%;width:var(--size);height:calc(var(--size)*1.35);background:linear-gradient(140deg,#dac2e3,#b394c4);border-radius:85% 12% 75% 35%;opacity:0;animation:petal-fall var(--duration) ease-in var(--delay) both}
+  @keyframes petal-fall{0%{transform:translate(0,-45px) rotate(0);opacity:0}12%{opacity:.6}85%{opacity:.35}100%{transform:translate(var(--drift),450px) rotate(var(--turn));opacity:0}}
+  .endnote{position:relative;z-index:12;text-align:center;max-width:1020px;margin:0 auto}
+  .replay{display:none;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border:1px solid #d6c6dd;border-radius:24px;color:#8a6d97;background:#fbf8fc88;cursor:pointer;font:10px/1.4 'Segoe UI',Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;transition:background .2s}
+  .replay:hover{background:#eadfee}
+  .replay svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}
+  .is-open .replay{display:inline-flex}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .closing .envelope-system,.closing .scene{transition-duration:.6s}
+  .closing .bouquet{transition:opacity .35s,transform .5s var(--ease)}
+  .closing .flap{transition-delay:.15s;transition-duration:.5s}
+  @media(min-width:1200px) and (min-height:900px){.intro{margin-top:48px}.scene{height:500px}.envelope-system{top:135px}.tap-note{top:430px}}
+  @media(max-width:850px) and (min-width:641px){.envelope-system{width:340px;height:221px}.is-open .envelope-system{left:73%;top:367px}.letter{padding:26px 24px}.letter .message{font-size:16px}.letter h2{font-size:23px}.letter h2 span{font-size:24px}.bouquet{left:-3%;top:100px;width:50%}}
+  @media(max-width:640px){
+    .keepsake{padding:22px 16px 24px}.topline{font-size:8px;letter-spacing:2px}.topline .heartmark{width:24px;height:24px}.intro{margin-top:35px}.eyebrow{font-size:9px;letter-spacing:2.8px;margin-bottom:14px}h1{font-size:41px;line-height:1.14;letter-spacing:-1.4px}.intro>p:last-child{font-size:12px;margin-top:14px}.scene{height:400px;margin-top:6px}.envelope-system{width:min(354px,calc(100vw - 48px));height:auto;aspect-ratio:396/257;top:92px}.tap-note{top:342px}.tap-note p{font-size:9px;letter-spacing:2px}.tap-note span{font-size:12px}.tap-note .arrow{left:calc(50% + 94px);top:-36px;width:35px}.seal{width:58px;height:58px}.address p{font-size:19px}.address span{font-size:7px}.corner.left{width:180px;left:-85px;top:195px}.corner.right{width:150px;right:-65px;bottom:150px}.is-open .scene{height:1010px}.is-open .envelope-system,.is-open .envelope-system:has(.envelope-trigger:hover){left:50%;top:330px}.letter{left:1%;width:98%;padding:27px 25px 23px}.letter .message{font-size:17px;line-height:1.65}.letter h2{font-size:24px}.letter h2 span{font-size:26px}.letter-top{font-size:7px;letter-spacing:1.7px;margin-bottom:17px}.letter-signature{margin-top:15px}.bouquet{top:535px;left:50%;width:min(370px,100%);transform:translate(-35%,80px) rotate(-12deg) scale(.75)}.is-open .bouquet{transform:translateX(-50%) rotate(-3deg)}.bouquet figcaption{font-size:14px}.endnote>p{font-size:8px;letter-spacing:1.8px;margin-top:21px}
+  }
+  @media(max-width:360px){h1{font-size:36px}.intro>p:last-child{font-size:11px}.envelope-system{top:85px}.tap-note{top:305px}.scene{height:360px}.is-open .envelope-system{top:395px}.letter{padding:25px 20px 22px}.letter .message{font-size:16px}.letter h2{font-size:22px}.letter h2 span{font-size:23px}.is-open .scene{height:1050px}.bouquet{top:610px}}
+  /* Leave room above the envelope for the letter's opening animation. */
+  .scene{margin-top:142px}
+  .is-open .scene{height:var(--open-scene-height,640px)}
+  .is-open .envelope-system,.is-open .envelope-system:has(.envelope-trigger:hover){top:var(--open-env-top,337px)}
+  .bouquet{top:var(--bouquet-top,30px)}
+  .letter:focus-visible{outline:2px solid #b9a0c5;outline-offset:4px}
+  @media(max-width:360px){h1{font-size:32px}.letter h2{font-size:20px}.letter h2 span{font-size:22px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}.is-open .letter{animation:none;opacity:1;transform:translateY(-85px);clip-path:none;z-index:6}.floating-petals{display:none}}
+  @media print{.keepsake{background:white;padding:0;overflow:visible}.topline,.intro,.corner,.envelope-back,.envelope-lining,.pocket,.flap,.seal,.address,.envelope-trigger,.tap-note,.bouquet,.endnote,.floating-petals{display:none!important}.scene,.is-open .scene{height:auto}.envelope-system,.is-open .envelope-system{position:static;transform:none;width:100%;height:auto}.letter,.is-open .letter{position:static;visibility:visible;opacity:1;animation:none;transform:none;clip-path:none;width:100%;box-shadow:none;max-width:500px;margin:auto}}
+</style>
+</head>
+<body>
+<main class="keepsake" id="keepsake">
+  <svg class="corner left" viewBox="0 0 220 330" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M38 329Q124 190 164 24M85 244Q47 214 34 169M109 192Q158 174 184 131M130 135Q88 109 88 68M151 77Q180 67 198 33"/><path d="M35 171Q8 136 17 113Q43 126 35 171ZM70 222Q23 210 13 181Q48 178 70 222ZM92 230Q118 198 150 201Q139 229 92 230ZM112 187Q152 147 173 154Q158 183 112 187ZM132 133Q101 92 111 73Q138 94 132 133ZM151 81Q146 40 160 27Q176 56 151 81ZM175 54Q179 22 205 13Q208 39 175 54Z"/><path d="M88 68Q64 54 72 33Q96 30 101 49Q99 62 88 68ZM184 131Q179 106 196 98Q217 106 207 124Q199 135 184 131Z"/></g></svg>
+  <svg class="corner right" viewBox="0 0 220 330" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M38 329Q124 190 164 24M85 244Q47 214 34 169M109 192Q158 174 184 131M130 135Q88 109 88 68M151 77Q180 67 198 33"/><path d="M35 171Q8 136 17 113Q43 126 35 171ZM70 222Q23 210 13 181Q48 178 70 222ZM92 230Q118 198 150 201Q139 229 92 230ZM112 187Q152 147 173 154Q158 183 112 187ZM132 133Q101 92 111 73Q138 94 132 133ZM151 81Q146 40 160 27Q176 56 151 81ZM175 54Q179 22 205 13Q208 39 175 54Z"/></g></svg>
+  <section class="scene" aria-label="A love letter and flowers for Akim">
+    <figure class="bouquet" aria-hidden="true">
+      <svg class="bouquet-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none" role="img" aria-labelledby="bouquetTitle bouquetDesc">
+<title id="bouquetTitle">A bouquet for Akim</title>
+<desc id="bouquetDesc">Lavender and ivory roses surrounded by delicate baby's breath, nestled in layered lilac wrapping and tied with a purple satin bow.</desc>
+<defs>
+  <linearGradient id="paperBack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ece2ee"/><stop offset=".5" stop-color="#d3b9db"/><stop offset="1" stop-color="#ad89bb"/></linearGradient>
+  <linearGradient id="paperDark" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a878b9"/><stop offset=".5" stop-color="#8d5da1"/><stop offset="1" stop-color="#654376"/></linearGradient>
+  <linearGradient id="paperLeft" x1="0" y1=".15" x2="1" y2=".8"><stop stop-color="#f1e8f1"/><stop offset=".2" stop-color="#d6bddf"/><stop offset=".65" stop-color="#b999c8"/><stop offset="1" stop-color="#8c609e"/></linearGradient>
+  <linearGradient id="paperRight" x1="1" y1="0" x2=".2" y2=".9"><stop stop-color="#e6d6eb"/><stop offset=".35" stop-color="#cab0d6"/><stop offset=".74" stop-color="#aa84bc"/><stop offset="1" stop-color="#80558f"/></linearGradient>
+  <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#eee3ef"/><stop offset=".25" stop-color="#cfb6d9"/><stop offset=".53" stop-color="#b694c6"/><stop offset=".75" stop-color="#9c76ae"/><stop offset="1" stop-color="#c7a9d4"/></linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#8f59a8"/><stop offset=".28" stop-color="#bc8ed0"/><stop offset=".5" stop-color="#d4b0e1"/><stop offset=".68" stop-color="#a574bd"/><stop offset="1" stop-color="#7d4896"/></linearGradient>
+  <linearGradient id="ribbonDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c49bd8"/><stop offset=".38" stop-color="#9863b1"/><stop offset="1" stop-color="#6e3d85"/></linearGradient>
+  <radialGradient id="lilacBase" cx=".38" cy=".22" r=".8"><stop stop-color="#cba7db"/><stop offset="1" stop-color="#76428d"/></radialGradient>
+  <linearGradient id="lilacOuter" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#e6c9ee"/><stop offset=".3" stop-color="#c493d9"/><stop offset=".76" stop-color="#a56cbe"/><stop offset="1" stop-color="#87509f"/></linearGradient>
+  <linearGradient id="lilacMid" x1=".1" y1="0" x2=".7" y2="1"><stop stop-color="#dab6e7"/><stop offset=".38" stop-color="#b580cb"/><stop offset="1" stop-color="#7d4198"/></linearGradient>
+  <linearGradient id="lilacInner" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#c99add"/><stop offset=".5" stop-color="#a46bbb"/><stop offset="1" stop-color="#6c3387"/></linearGradient>
+  <radialGradient id="lilacCore" cx=".3" cy=".3"><stop stop-color="#a575bf"/><stop offset="1" stop-color="#66327f"/></radialGradient>
+  <radialGradient id="ivoryBase" cx=".4" cy=".25"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#d6cfaa"/></radialGradient>
+  <linearGradient id="ivoryOuter" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fffff7"/><stop offset=".55" stop-color="#f4f0dc"/><stop offset="1" stop-color="#c9c39f"/></linearGradient>
+  <linearGradient id="ivoryMid" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fffff7"/><stop offset=".5" stop-color="#eee9d0"/><stop offset="1" stop-color="#c7bd91"/></linearGradient>
+  <linearGradient id="ivoryInner" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fffef3"/><stop offset=".5" stop-color="#e8e2c3"/><stop offset="1" stop-color="#beb381"/></linearGradient>
+  <radialGradient id="ivoryCore"><stop stop-color="#ede5bf"/><stop offset="1" stop-color="#baac77"/></radialGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ad8e"/><stop offset=".5" stop-color="#6b7e65"/><stop offset="1" stop-color="#3c564a"/></linearGradient>
+  <filter id="flowerShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4f315a" flood-opacity=".23"/></filter>
+  <filter id="softShadow" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#65436e" flood-opacity=".15"/></filter>
+  <g id="rosePurple">
+  <path d="M-11-57C4-66 15-56 28-54C45-53 50-39 58-27C67-13 59-1 61 12C59 29 48 35 39 46C26 57 13 55 0 59C-16 62-25 51-38 46C-52 39-52 26-59 12C-66-3-56-16-54-29C-49-45-33-47-24-55Z" fill="url(#lilacBase)"/>
+  <path transform="rotate(0)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(58)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(120)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(177)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(242)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(300)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#lilacOuter)" stroke="#e9d4f1" stroke-opacity=".5" stroke-width=".8"/>
+  <path transform="rotate(22)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#lilacMid)" stroke="#d9b8e9" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(94)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#lilacMid)" stroke="#d9b8e9" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(166)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#lilacMid)" stroke="#d9b8e9" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(238)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#lilacMid)" stroke="#d9b8e9" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(310)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#lilacMid)" stroke="#d9b8e9" stroke-opacity=".65" stroke-width=".9"/>
+  <path transform="rotate(0)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#lilacInner)" stroke="#cba2dd" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(90)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#lilacInner)" stroke="#cba2dd" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(180)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#lilacInner)" stroke="#cba2dd" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(270)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#lilacInner)" stroke="#cba2dd" stroke-opacity=".75" stroke-width="1"/>
+  <path d="M-14 9C-24-3-18-19-4-20C13-23 24-7 15 7C8 21-8 18-14 9Z" fill="url(#lilacCore)"/>
+  <path d="M-15 3C-17-12-1-19 9-10C16-3 12 9 3 10C-5 11-10 3-6-3C-3-8 4-7 5-2" fill="none" stroke="#d7b1e5" stroke-opacity=".88" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-38 20C-32 34-11 43 5 38M26-39C15-46-5-48-19-42" fill="none" stroke="#f2dff9" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+  <g id="roseIvory">
+  <path d="M-11-57C4-66 15-56 28-54C45-53 50-39 58-27C67-13 59-1 61 12C59 29 48 35 39 46C26 57 13 55 0 59C-16 62-25 51-38 46C-52 39-52 26-59 12C-66-3-56-16-54-29C-49-45-33-47-24-55Z" fill="url(#ivoryBase)"/>
+  <path transform="rotate(0)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(58)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(120)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(177)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(242)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/><path transform="rotate(300)" d="M-29-13C-48-22-58-38-43-48C-28-63-5-55 8-49C28-45 42-37 35-23C29-13 13-12 1-8C-10-7-18-9-29-13Z" fill="url(#ivoryOuter)" stroke="#fffdf1" stroke-opacity=".5" stroke-width=".8"/>
+  <path transform="rotate(22)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#ivoryMid)" stroke="#fffef5" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(94)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#ivoryMid)" stroke="#fffef5" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(166)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#ivoryMid)" stroke="#fffef5" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(238)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#ivoryMid)" stroke="#fffef5" stroke-opacity=".65" stroke-width=".9"/><path transform="rotate(310)" d="M-24-8C-42-16-43-34-29-40C-11-49 15-42 27-31C36-21 26-11 14-8C1-5-11-3-24-8Z" fill="url(#ivoryMid)" stroke="#fffef5" stroke-opacity=".65" stroke-width=".9"/>
+  <path transform="rotate(0)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#ivoryInner)" stroke="#fbf8e8" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(90)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#ivoryInner)" stroke="#fbf8e8" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(180)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#ivoryInner)" stroke="#fbf8e8" stroke-opacity=".75" stroke-width="1"/><path transform="rotate(270)" d="M-17-4C-30-10-31-24-19-29C-7-35 13-30 20-21C27-12 17-5 7-3C-3-2-10-2-17-4Z" fill="url(#ivoryInner)" stroke="#fbf8e8" stroke-opacity=".75" stroke-width="1"/>
+  <path d="M-14 9C-24-3-18-19-4-20C13-23 24-7 15 7C8 21-8 18-14 9Z" fill="url(#ivoryCore)"/>
+  <path d="M-15 3C-17-12-1-19 9-10C16-3 12 9 3 10C-5 11-10 3-6-3C-3-8 4-7 5-2" fill="none" stroke="#fffcdf" stroke-opacity=".88" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-38 20C-32 34-11 43 5 38M26-39C15-46-5-48-19-42" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+  <g id="littleFlower"><path d="M0-3C-4-8-9-2-5 1C-9 6-2 9 1 5C5 9 9 3 5 0C8-5 2-8 0-3Z" fill="#fffbed"/><circle r="1.35" fill="#d8c99f"/></g>
+  <g id="babySpray" fill="none" stroke="#a9aa84" stroke-width="1.15" stroke-linecap="round">
+    <path d="M0 62C-4 25 7-6 4-30M0 40L-23 18-31-10M0 22L25 5 34-20M3 0L-13-15-18-38M-20 23L-40 5M19 10L36 6M5-20L17-37"/>
+    <g stroke="none"><use href="#littleFlower" x="4" y="-31"/><use href="#littleFlower" x="-18" y="-38"/><use href="#littleFlower" x="17" y="-37"/><use href="#littleFlower" x="34" y="-20"/><use href="#littleFlower" x="-31" y="-10"/><use href="#littleFlower" x="-40" y="5"/><use href="#littleFlower" x="36" y="6"/><use href="#littleFlower" x="-11" y="-14"/><use href="#littleFlower" x="5" y="-5"/><use href="#littleFlower" x="24" y="0"/><use href="#littleFlower" x="-22" y="18"/><use href="#littleFlower" x="0" y="20"/></g>
+  </g>
+  <g id="sprig"><path d="M0 80Q-9 25 0-22" fill="none" stroke="#708270" stroke-width="2"/><path d="M-4 39Q-34 39-35 13Q-12 9-4 39M-4 15Q22 6 28-17Q5-17-4 15M-1-8Q-20-16-15-39Q4-35-1-8" fill="url(#leaf)"/><path d="M-5 36L-28 18M-3 12L23-12M-1-11L-12-33" stroke="#c4c5a5" stroke-width=".8" fill="none" opacity=".55"/></g>
+</defs>
+<g filter="url(#softShadow)">
+<!-- Folded tissue at the back of the bouquet -->
+<path d="M301 489L69 286 106 203 76 155 168 109 207 158 240 101 311 117 359 93 426 126 469 112 496 177 539 195 516 262 554 315Z" fill="url(#paperBack)"/>
+<path d="M302 489L50 306 74 255 99 243 80 215 127 191 168 260 214 229 305 297 432 225 492 188 545 233 518 299 550 335Z" fill="url(#paperDark)"/>
+<path d="M103 164L159 145 217 309M465 137L483 186 423 315M240 111L259 165" stroke="#fff9ff" stroke-opacity=".42" stroke-width="2"/>
+<!-- Stems and muted leaves glimpsing through the roses -->
+<path d="M190 192L301 489M412 188L301 489M146 280L301 489M436 308L301 489M290 140L301 489" stroke="#6d7d5f" stroke-width="5"/>
+<use href="#sprig" transform="translate(131 205) rotate(-41) scale(1.1)"/>
+<use href="#sprig" transform="translate(223 140) rotate(-20) scale(1.05)"/>
+<use href="#sprig" transform="translate(367 151) rotate(22)"/>
+<use href="#sprig" transform="translate(476 239) rotate(48)"/>
+<use href="#sprig" transform="translate(162 335) rotate(-55) scale(.9)"/>
+<use href="#sprig" transform="translate(425 358) rotate(43) scale(.9)"/>
+<path d="M172 286C171 194 239 134 312 149C410 139 485 215 470 303C451 377 388 429 303 443C214 408 158 370 172 286Z" fill="#61745d" opacity=".9"/>
+<g class="babys-breath"><use href="#babySpray" transform="translate(118 223) rotate(-34) scale(1.12)"/>
+<use href="#babySpray" transform="translate(161 145) rotate(-31) scale(1.05)"/>
+<use href="#babySpray" transform="translate(231 122) rotate(-15) scale(1.12)"/>
+<use href="#babySpray" transform="translate(285 111) rotate(-3) scale(1.08)"/>
+<use href="#babySpray" transform="translate(361 123) rotate(18) scale(1.07)"/>
+<use href="#babySpray" transform="translate(433 157) rotate(29) scale(1.1)"/>
+<use href="#babySpray" transform="translate(481 223) rotate(39) scale(1.02)"/>
+<use href="#babySpray" transform="translate(133 307) rotate(-45) scale(0.95)"/>
+<use href="#babySpray" transform="translate(178 366) rotate(-33) scale(0.86)"/>
+<use href="#babySpray" transform="translate(250 370) rotate(-14) scale(0.9)"/>
+<use href="#babySpray" transform="translate(324 399) rotate(4) scale(0.9)"/>
+<use href="#babySpray" transform="translate(455 315) rotate(35) scale(1.05)"/>
+<use href="#babySpray" transform="translate(407 365) rotate(20) scale(0.91)"/>
+<use href="#babySpray" transform="translate(209 224) rotate(-25) scale(0.7)"/>
+<use href="#babySpray" transform="translate(349 211) rotate(17) scale(0.78)"/>
+<use href="#babySpray" transform="translate(385 305) rotate(15) scale(0.72)"/>
+<use href="#babySpray" transform="translate(282 311) rotate(-8) scale(0.65)"/></g>
+<!-- Roses: individual groups allow a gentle blooming animation -->
+<g transform="translate(247 150) rotate(-15) scale(0.68)"><g class="flower flower-1"><use href="#roseIvory" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(345 160) rotate(12) scale(0.9)"><g class="flower flower-2"><use href="#roseIvory" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(180 200) rotate(-18) scale(0.9)"><g class="flower flower-3"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(417 213) rotate(19) scale(0.9)"><g class="flower flower-4"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(140 278) rotate(-25) scale(0.72)"><g class="flower flower-5"><use href="#roseIvory" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(224 309) rotate(-14) scale(0.85)"><g class="flower flower-6"><use href="#roseIvory" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(304 259) rotate(7) scale(1.08)"><g class="flower flower-7"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(393 288) rotate(18) scale(0.68)"><g class="flower flower-8"><use href="#roseIvory" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(451 303) rotate(35) scale(0.63)"><g class="flower flower-9"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(238 369) rotate(-22) scale(0.59)"><g class="flower flower-10"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(377 362) rotate(-8) scale(1.02)"><g class="flower flower-11"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(465 255) rotate(25) scale(0.45)"><g class="flower flower-12"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<g transform="translate(198 143) rotate(-10) scale(0.45)"><g class="flower flower-13"><use href="#rosePurple" filter="url(#flowerShadow)"/></g></g>
+<!-- A few delicate flowers over the front blossoms -->
+<use href="#babySpray" transform="translate(282 365) rotate(9) scale(.72)"/>
+<use href="#babySpray" transform="translate(190 337) rotate(-34) scale(.58)"/>
+<use href="#babySpray" transform="translate(438 341) rotate(35) scale(.58)"/>
+<use href="#babySpray" transform="translate(347 191) rotate(15) scale(.48)"/>
+<!-- Broad front wrapping folds -->
+<path d="M62 308C130 349 172 390 231 411L304 484C223 471 142 429 112 388Z" fill="url(#paperLeft)"/>
+<path d="M60 308C115 367 190 407 262 437L307 489C224 466 143 417 99 365Z" fill="#f1e7f2" opacity=".44"/>
+<path d="M537 299C496 347 449 371 401 383C366 394 347 416 306 488C398 473 476 421 502 373Z" fill="url(#paperRight)"/>
+<path d="M538 300C490 361 425 393 365 414L307 489C365 459 392 432 428 416C474 397 511 355 538 300Z" fill="#eaddef" opacity=".44"/>
+<path d="M111 368C155 409 224 446 283 466L305 489C218 460 158 425 111 368Z" fill="#a580b8" opacity=".68"/>
+<path d="M490 372C441 414 375 444 321 465L305 489C385 471 456 428 490 372Z" fill="#8e639f" opacity=".52"/>
+<!-- The gathered paper below the bow -->
+<path d="M279 474C274 512 229 589 202 653C246 669 346 675 398 650C372 582 338 516 329 476Z" fill="url(#handle)"/>
+<path d="M281 485C272 542 245 604 232 661C250 665 273 669 294 669L309 492Z" fill="#f1e8f3" opacity=".42"/>
+<path d="M316 488C330 552 352 609 363 662L396 652C374 586 341 518 329 478Z" fill="#755083" opacity=".22"/>
+<path d="M303 505C300 557 293 617 290 662M326 512C340 553 355 610 361 646M277 529C259 575 242 619 236 643" fill="none" stroke="#a882b9" stroke-opacity=".3" stroke-width="2"/>
+<!-- Flowing satin ribbon tails -->
+<g class="ribbon-tip">
+<path d="M291 490C269 535 273 591 245 641C237 655 226 666 208 676L245 679 263 692C290 659 299 604 299 566C298 535 309 514 314 496Z" fill="url(#ribbon)"/>
+<path d="M295 502C282 551 290 610 263 660" stroke="#ead2f1" stroke-opacity=".5" stroke-width="3"/>
+<path d="M317 491C328 522 357 551 355 590C353 633 336 661 318 674L351 682 371 672C398 610 371 553 340 519L330 490Z" fill="url(#ribbonDark)"/>
+<path d="M328 504C348 544 383 589 352 657" stroke="#d8b3e7" stroke-opacity=".67" stroke-width="3"/>
+</g>
+<!-- Satin loops and knot -->
+<path d="M298 484C266 453 231 449 218 462C212 470 223 496 221 508C242 522 274 511 301 498Z" fill="url(#ribbon)"/>
+<path d="M296 487C267 466 243 466 226 465C244 476 257 494 282 498Z" fill="#8c579f" opacity=".65"/>
+<path d="M319 485C349 450 380 450 393 465C389 479 392 496 384 507C363 519 336 507 317 498Z" fill="url(#ribbon)"/>
+<path d="M324 488C348 472 374 464 388 465C368 483 357 497 334 499Z" fill="#77418e" opacity=".62"/>
+<path d="M294 479C301 476 317 475 326 481L327 501C317 506 302 505 294 499C298 492 295 486 294 479Z" fill="url(#ribbon)"/>
+<path d="M301 481C307 486 306 494 302 500" stroke="#e1c2eb" stroke-opacity=".7" stroke-width="2"/>
+<path d="M319 481C315 487 318 495 322 500" stroke="#855098" stroke-opacity=".5" stroke-width="2"/>
+</g>
+</svg>
+
+    </figure>
+    <div class="envelope-system">
+      <div class="envelope-back"></div>
+      <div class="envelope-lining"></div>
+      <article class="letter" id="letter" aria-label="Rayray's monthsary letter" aria-hidden="true" tabindex="-1" inert>
+        <h2>Happy 30th monthsary&nbsp;,<span>my babyyy akim!!!</span></h2>
+        <div class="message">
+          <p>Thank you for everything babyyyy.</p>
+          <p>I hope ako nsad sana hays, sana di ka magpa stress kaayo, and sorry if saputon ka nako pirme babyyy.</p>
+          <p>lablab ka ni rayray pirme, babyyy.</p>
+          <p>I love you alwaysss, my babyyy akim.</p>
+        </div>
+        <p class="letter-signature">Your rayray <span aria-hidden="true">♡</span></p>
+      </article>
+      <svg class="pocket" viewBox="0 0 396 257" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pocketLeft" x2="1" y2="1"><stop stop-color="#e6dceb"/><stop offset="1" stop-color="#d8c8e0"/></linearGradient><linearGradient id="pocketRight" x2="0" y2="1"><stop stop-color="#e5d9eb"/><stop offset="1" stop-color="#cdb6d7"/></linearGradient><linearGradient id="pocketBottom" x2=".3" y2="1"><stop stop-color="#eadeef"/><stop offset="1" stop-color="#dfcfe6"/></linearGradient></defs>
+        <path d="M0 0 210 151 0 257Z" fill="url(#pocketLeft)"/><path d="M396 0 184 151 396 257Z" fill="url(#pocketRight)"/>
+        <path d="M0 252 181 128Q198 117 215 128L396 252Q396 257 390 257H6Q0 257 0 252Z" fill="url(#pocketBottom)"/>
+        <path d="m1 251 180-123q17-11 34 0l180 123" fill="none" stroke="#f7effa" stroke-opacity=".7"/>
+        <g stroke="#b39abd" stroke-width=".8" fill="none" opacity=".5"><path d="M27 232q31-17 46-45m-31 36q-13-9-13-18m27 8q12 0 20-8m-14-2q-6-14-2-23"/><path d="M31 211q-14-6-13-17 15 3 13 17Zm25 3q12-15 24-11-6 12-24 11Zm8-13q-10-17-3-23 12 10 3 23Z"/></g>
+      </svg>
+      <div class="flap" aria-hidden="true">
+        <svg viewBox="0 0 396 157" preserveAspectRatio="none"><defs><linearGradient id="flapShade" x2="0" y2="1"><stop stop-color="#eee4f2"/><stop offset="1" stop-color="#dac9e2"/></linearGradient></defs><path d="M0 0H396L210 148Q198 158 186 148Z" fill="url(#flapShade)"/><path d="m1 1 185 146q12 10 24 0L395 1" fill="none" stroke="#f9f3fc" stroke-opacity=".65"/></svg>
+        <svg class="flap-inner" viewBox="0 0 396 157" preserveAspectRatio="none"><path d="M0 0H396L210 148Q198 158 186 148Z" fill="#d9c7e2"/><path d="m10 6 180 136q8 6 16 0L386 6" fill="none" stroke="#c4add0" stroke-width="1"/></svg>
+      </div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S3 18 3 10C3 3 12 2 16 8c4-6 13-5 13 2 0 8-13 17-13 17Z"/></svg></div>
+      <div class="address" aria-hidden="true"><p>to my babyyy akim</p><span>With love, Rayray</span></div>
+      <button class="envelope-trigger" type="button" aria-label="Open your love letter and bouquet" aria-expanded="false" aria-controls="letter"></button>
+    </div>
+    <div class="tap-note" aria-hidden="true"><svg class="arrow" viewBox="0 0 50 50"><path d="M9 44Q44 38 30 7m-7 8 7-9 8 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg><p>Tap the envelope to open</p><span>there's a little love waiting inside</span></div>
+  </section>
+  <div class="endnote"><button class="replay" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-1 6M4 2v5h5"/></svg>Seal it with love again</button></div>
+  <div class="floating-petals" aria-hidden="true"></div>
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  <noscript><style>.envelope-trigger,.tap-note{display:none}.scene{height:auto;min-height:650px}.envelope-system{position:relative;left:auto;top:35px;transform:none;margin:auto}.letter{position:relative;visibility:visible;opacity:1;clip-path:none;transform:none;z-index:9}.endnote{margin-top:90px}</style></noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  const keepsake = document.getElementById('keepsake');
+  const openButton = document.querySelector('.envelope-trigger');
+  const replayButton = document.querySelector('.replay');
+  const letter = document.getElementById('letter');
+  const bouquet = document.querySelector('.bouquet');
+  const petals = document.querySelector('.floating-petals');
+  const status = document.getElementById('status');
+  const scene = document.querySelector('.scene');
+  const envelope = document.querySelector('.envelope-system');
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let state = 'closed';
+  let revealTimer;
+  let closeTimer;
+  let petalTimer;
+
+  function fitLayout() {
+    const stacked = window.matchMedia('(max-width:640px)').matches;
+    const letterTop = stacked ? 28 : 40;
+    const envelopeTop = letterTop + letter.offsetHeight + 105 - envelope.offsetHeight;
+    const envelopeBottom = envelopeTop + envelope.offsetHeight;
+    const bouquetTop = stacked ? envelopeBottom + 18 : (innerWidth <= 850 ? 100 : 30);
+    scene.style.setProperty('--open-env-top', `${envelopeTop}px`);
+    scene.style.setProperty('--bouquet-top', `${bouquetTop}px`);
+    scene.style.setProperty('--open-scene-height', `${Math.max(envelopeBottom + 42, bouquetTop + bouquet.offsetHeight + 30)}px`);
+  }
+
+  function scatterPetals() {
+    petals.replaceChildren();
+    if (motionPreference.matches) return;
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.style.cssText = `--x:${12 + Math.random() * 76}%;--size:${5 + Math.random() * 7}px;--delay:${.5 + Math.random() * 1.9}s;--duration:${4 + Math.random() * 2.5}s;--drift:${-95 + Math.random() * 190}px;--turn:${100 + Math.random() * 350}deg`;
+      fragment.appendChild(petal);
+    }
+    petals.appendChild(fragment);
+    petalTimer = window.setTimeout(() => petals.replaceChildren(), 9000);
+  }
+
+  function openLetter() {
+    if (state !== 'closed') return;
+    state = 'opening';
+    fitLayout();
+    keepsake.classList.remove('closing');
+    keepsake.classList.add('is-open', 'is-opening');
+    openButton.setAttribute('aria-expanded', 'true');
+    openButton.disabled = true;
+    replayButton.disabled = true;
+    letter.setAttribute('aria-hidden', 'false');
+    letter.inert = false;
+    bouquet.setAttribute('aria-hidden', 'false');
+    scatterPetals();
+    revealTimer = window.setTimeout(() => {
+      state = 'open';
+      keepsake.classList.remove('is-opening');
+      replayButton.disabled = false;
+      status.textContent = 'Your letter is open, with a bouquet of purple and ivory roses. Happy 30th monthsary, Akim!';
+      letter.focus({preventScroll:true});
+    }, motionPreference.matches ? 0 : 2250);
+  }
+
+  function closeLetter() {
+    if (state !== 'open') return;
+    state = 'closing';
+    window.clearTimeout(revealTimer);
+    window.clearTimeout(petalTimer);
+    petals.replaceChildren();
+    keepsake.classList.add('closing');
+    keepsake.classList.remove('is-open');
+    openButton.setAttribute('aria-expanded', 'false');
+    letter.setAttribute('aria-hidden', 'true');
+    letter.inert = true;
+    bouquet.setAttribute('aria-hidden', 'true');
+    status.textContent = 'Sealed with love. Open the envelope whenever you want to read it again.';
+    closeTimer = window.setTimeout(() => {
+      state = 'closed';
+      keepsake.classList.remove('closing');
+      openButton.disabled = false;
+      openButton.focus({preventScroll:true});
+    }, motionPreference.matches ? 0 : 700);
+  }
+
+  openButton.addEventListener('click', openLetter);
+  replayButton.addEventListener('click', closeLetter);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state === 'open') closeLetter();
+  });
+  motionPreference.addEventListener('change', () => {
+    if (motionPreference.matches) petals.replaceChildren();
+  });
+  const resizeObserver = new ResizeObserver(fitLayout);
+  resizeObserver.observe(letter);
+  resizeObserver.observe(bouquet);
+  window.addEventListener('resize', fitLayout, {passive:true});
+  fitLayout();
+})();
+</script>
+</body>
+</html>
